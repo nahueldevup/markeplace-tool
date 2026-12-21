@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+@layer theme {
+  :root,
+  .light,
+  [data-theme="light"] {
+    --accent: oklch(0.56 0.21 267);
+    --accent-foreground: var(--snow);
+    --background: oklch(0.975 0.006 275);
+    --surface: oklch(1 0 0);
+    --surface-secondary: oklch(0.962 0.005 275);
+    --border: oklch(0.915 0.008 275);
+    --muted: oklch(0.52 0.02 272);
+    --surface-shadow:
+      0 0 0 1px rgb(16 24 40 / 0.05), 0 1px 2px 0 rgb(16 24 40 / 0.04),
+      0 16px 32px -20px rgb(16 24 40 / 0.16);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 22%, transparent);
+  }
+}
+
+@layer components {
+  .native-select {
+    width: 100%;
+    height: 2.5rem;
+    appearance: none;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background-color: var(--surface);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+    background-size: 1rem 1rem;
+    padding: 0.5rem 2.25rem 0.5rem 0.75rem;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    outline: none;
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .native-select:hover {
+    border-color: color-mix(in oklab, var(--foreground) 22%, transparent);
+  }
+
+  .native-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 18%, transparent);
+  }
+
+  .native-select:disabled {
+    cursor: not-allowed;
+    opacity: var(--disabled-opacity);
+  }
+
+  .native-select:hover:not(:disabled) {
+    border-color: color-mix(in oklab, var(--foreground) 22%, transparent);
+  }
+
+  .native-select:focus:not(:disabled) {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 18%, transparent);
+  }
+
+  .native-select option {
+    background-color: var(--surface);
+    color: var(--foreground);
+  }
+}

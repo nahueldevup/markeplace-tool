@@ -1,0 +1,29 @@
+# Node / Bun
+node_modules/
+frontend/dist/
+frontend/openapi.json
+*.tsbuildinfo
+
+# Python / uv
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Entorno y secretos
+.env
+!.env.example
+*.pem
+
+# Almacenamiento local de imágenes
+storage/
+!storage/.gitkeep
+
+# Sistema / editores
+.DS_Store
+./.idea/
+.vscode/

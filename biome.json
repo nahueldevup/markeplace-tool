@@ -1,0 +1,32 @@
+{
+  "$schema": "./frontend/node_modules/@biomejs/biome/configuration_schema.json",
+  "files": {
+    "includes": [
+      "frontend/**",
+      "!frontend/node_modules",
+      "!frontend/dist",
+      "!frontend/src/routeTree.gen.ts",
+      "!frontend/src/lib/api/schema.d.ts",
+      "!frontend/openapi.json",
+      "!frontend/bun.lock"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended"
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "asNeeded"
+    }
+  }
+}

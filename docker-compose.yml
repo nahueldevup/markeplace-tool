@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-kova}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kova}
+      POSTGRES_DB: ${POSTGRES_DB:-kova}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - kova_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-kova} -d ${POSTGRES_DB:-kova}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-kova}:${POSTGRES_PASSWORD:-kova}@db:5432/${POSTGRES_DB:-kova}
+      STORAGE_DIR: /data/storage
+      CORS_ORIGINS: http://localhost:5173
+      OPERATOR_NAME: ${OPERATOR_NAME:-Operador local}
+      IMAGE_MAX_UPLOAD_MB: ${IMAGE_MAX_UPLOAD_MB:-50}
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - ./storage:/data/storage
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/v1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  kova_postgres_data:
